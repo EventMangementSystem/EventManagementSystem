@@ -36,7 +36,6 @@ services:
       context: ./event-management-backend
 
     container_name: event-backend
-
     restart: always
 
     depends_on:
@@ -46,10 +45,11 @@ services:
     ports:
       - "8080:8080"
 
+    env_file:
+      - ./.env
+
     environment:
       SPRING_PROFILES_ACTIVE: docker
-      MAIL_USERNAME: sankalp18802@gmail.com
-      MAIL_PASSWORD: wpccuayivmtdbihe
 
   frontend:
     build:

@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: python-ai
+  namespace: event-management
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: python-ai
+  template:
+    metadata:
+      labels:
+        app: python-ai
+    spec:
+      containers:
+        - name: python-ai
+          image: eventmanagementsystem-python-ai:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - secretRef:
+                name: python-ai-secrets
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: python-ai
+  namespace: event-management
+spec:
+  type: ClusterIP
+  selector:
+    app: python-ai
+  ports:
+    - port: 8000
+      targetPort: 8000
