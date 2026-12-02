@@ -36,6 +36,10 @@ jobs:
       - name: Build frontend
         run: npm run build
         working-directory: event-management-frontend
+
+      - name: Run frontend lint
+        run: npm run lint
+        working-directory: event-management-frontend
   
   backend-ci:
     runs-on: ubuntu-latest
